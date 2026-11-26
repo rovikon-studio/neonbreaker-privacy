@@ -45,7 +45,7 @@ function auto(){return (navigator.language||'en').toLowerCase().indexOf('fr')===
 function route(){var h=location.hash;if(h==='#fr'||h==='#en'){set(h.slice(1));return;}var m=/^#data-deletion(?:-(fr|en))?$/.exec(h);if(m){var x=m[1]||auto();set(x);var e=document.getElementById('data-deletion-'+x);if(e){e.scrollIntoView();}}}
 set(l);
 window.addEventListener('hashchange',route);
-document.addEventListener('DOMContentLoaded',route);
+document.addEventListener('DOMContentLoaded',route);window.addEventListener('load',function(){setTimeout(route,0);});
 document.addEventListener('DOMContentLoaded',function(){var a=document.querySelectorAll('.langs a');for(var i=0;i<a.length;i++){a[i].addEventListener('click',function(e){e.preventDefault();var x=this.getAttribute('data-l');history.replaceState(null,'','#'+x);set(x);window.scrollTo(0,0);});}set(d.getAttribute('data-l'));});
 })();
 </script>
@@ -60,7 +60,6 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 </nav>
 </header>
 <main>
-<a id="data-deletion"></a>
 
 <!-- ======================= FRANÇAIS ======================= -->
 <section class="lang" id="fr" lang="fr">
