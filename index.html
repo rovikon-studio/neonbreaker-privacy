@@ -38,11 +38,14 @@ footer{text-align:center;color:var(--mut);font-size:.88rem;padding:0 16px 32px}
 </style>
 <script>
 (function(){var d=document.documentElement;d.className='js';
-var l=(location.hash==='#fr'||location.hash==='#en')?location.hash.slice(1):((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en');
+var l=(location.hash==='#fr'||location.hash==='#en')?location.hash.slice(1):(location.hash==='#data-deletion-fr'?'fr':(location.hash==='#data-deletion-en'?'en':((navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en')));
 function set(x){d.setAttribute('data-l',x);d.lang=x;
 var a=document.querySelectorAll('.langs a');for(var i=0;i<a.length;i++){a[i].setAttribute('aria-current',a[i].getAttribute('data-l')===x?'true':'false');}}
+function auto(){return (navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';}
+function route(){var h=location.hash;if(h==='#fr'||h==='#en'){set(h.slice(1));return;}var m=/^#data-deletion(?:-(fr|en))?$/.exec(h);if(m){var x=m[1]||auto();set(x);var e=document.getElementById('data-deletion-'+x);if(e){e.scrollIntoView();}}}
 set(l);
-window.addEventListener('hashchange',function(){if(location.hash==='#fr'||location.hash==='#en'){set(location.hash.slice(1));}});
+window.addEventListener('hashchange',route);
+document.addEventListener('DOMContentLoaded',route);
 document.addEventListener('DOMContentLoaded',function(){var a=document.querySelectorAll('.langs a');for(var i=0;i<a.length;i++){a[i].addEventListener('click',function(e){e.preventDefault();var x=this.getAttribute('data-l');history.replaceState(null,'','#'+x);set(x);window.scrollTo(0,0);});}set(d.getAttribute('data-l'));});
 })();
 </script>
@@ -57,6 +60,7 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 </nav>
 </header>
 <main>
+<a id="data-deletion"></a>
 
 <!-- ======================= FRANÇAIS ======================= -->
 <section class="lang" id="fr" lang="fr">
@@ -124,7 +128,7 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 
 <h2>7. Vos droits</h2>
 <p>Selon votre lieu de résidence (notamment RGPD et réglementations du Royaume-Uni et de la Suisse), vous pouvez demander l'accès, la rectification, l'effacement, la limitation, l'opposition et la portabilité de vos données personnelles, retirer votre consentement à tout moment et introduire une réclamation auprès de l'autorité de protection des données de votre pays (en France : la CNIL, <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a> ; en Suisse : le PFPDT, <a href="https://www.edoeb.admin.ch" rel="noopener">edoeb.admin.ch</a>).</p>
-<p>Nous ne détenons aucune autre donnée vous concernant que les fichiers stockés sur votre appareil, que vous contrôlez (suppression par la désinstallation), les messages que vous nous envoyez, et les avis ainsi que les statistiques agrégées que Google Play met à notre disposition (section 12). Les données publicitaires sont traitées par Google : pour exercer vos droits à leur égard, utilisez les outils de votre compte Google et de la page <a href="https://myadcenter.google.com" rel="noopener">Mon Centre d'annonces</a>, ou les formulaires indiqués dans les règles de confidentialité de Google. Vous pouvez aussi nous écrire à <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a> ; nous répondrons dans la mesure de nos moyens et vous orienterons si la demande relève de Google.</p>
+<p>Nous ne détenons aucune autre donnée vous concernant que les fichiers stockés sur votre appareil, que vous contrôlez (suppression par la désinstallation), les messages que vous nous envoyez, et les avis ainsi que les statistiques agrégées que Google Play met à notre disposition (section 12). Les données publicitaires sont traitées par Google : pour exercer vos droits à leur égard, utilisez les outils de votre compte Google et de la page <a href="https://myadcenter.google.com" rel="noopener">Mon Centre d'annonces</a>, ou les formulaires indiqués dans les règles de confidentialité de Google. Vous pouvez aussi nous écrire à <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a> ; nous répondrons dans la mesure de nos moyens et vous orienterons si la demande relève de Google. La procédure de suppression est détaillée en section 13.</p>
 
 <h2>8. Enfants, adolescents et âge</h2>
 <p>Neon Breaker n'est pas destiné aux enfants de moins de 13 ans. Le jeu s'adresse aux personnes de <strong>13 ans et plus</strong>. Au premier lancement, il vous demande votre âge (saisie libre, sans valeur pré-remplie) afin de ne diffuser de publicités qu'aux adultes :</p>
@@ -150,7 +154,40 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 <p>Si vous nous écrivez à <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a>, nous recevons votre adresse e-mail et le contenu de votre message (ainsi que toute information que vous choisissez d'y joindre). Nous les utilisons uniquement pour répondre à votre demande et, le cas échéant, la suivre. Ces échanges transitent par notre messagerie (Gmail, Google). Durée de conservation : <strong>12 mois après la clôture de votre demande</strong>, sauf obligation légale ou litige nécessitant une conservation plus longue. Vous pouvez demander l'effacement de vos messages en nous écrivant. <strong>Base juridique :</strong> notre intérêt légitime à répondre aux personnes qui nous écrivent (RGPD, art. 6.1.f) ; lorsque votre message exerce l'un de vos droits sur vos données, notre obligation légale d'y répondre (art. 6.1.c).</p>
 <p>Via la console Google Play, nous pouvons aussi consulter des statistiques agrégées d'installation et de stabilité du jeu (par exemple des plantages) fournies par Google Play, ainsi que les avis que vous publiez sur la fiche de l'application ; ces informations proviennent de Google Play et relèvent de ses propres règles. Nous les utilisons pour améliorer le jeu et, le cas échéant, répondre aux avis (notre intérêt légitime, RGPD art. 6.1.f).</p>
 
-<h2>13. Contact</h2>
+<h2 id="data-deletion-fr">13. Demande de suppression des données</h2>
+<p>Cette section s'applique au jeu <strong>Neon Breaker</strong>, édité par <strong>Rovikon Studio</strong> (Denis Carpentier, responsable du traitement). Neon Breaker n'a ni compte utilisateur ni serveur propre : nous ne détenons donc aucun compte à supprimer.</p>
+<h3>Comment faire une demande</h3>
+<p>Écrivez à <a href="mailto:rovikon.studio@gmail.com?subject=Neon%20Breaker%20-%20Demande%20de%20suppression%20de%20donn%C3%A9es">rovikon.studio@gmail.com</a> avec l'objet « Neon Breaker – Demande de suppression de données ». Indiquez :</p>
+<ul>
+<li>l'adresse e-mail depuis laquelle vous écrivez (c'est à cette adresse que nous répondrons) ;</li>
+<li>les données que vous souhaitez voir supprimer (par exemple « mes e-mails échangés avec Rovikon Studio »).</li>
+</ul>
+<p>Nous ne vous demandons ni pièce d'identité, ni date de naissance, ni autre donnée personnelle supplémentaire. Si nous avons un doute raisonnable sur l'identité de l'auteur de la demande, nous pourrons demander uniquement l'information minimale nécessaire pour la confirmer (par exemple, répondre depuis la même adresse e-mail).</p>
+<h3>Données que nous pouvons supprimer</h3>
+<ul>
+<li>Les messages que vous nous avez envoyés, nos réponses, et les informations que vous y avez jointes (voir section 12), ainsi que votre adresse e-mail telle que nous la détenons dans ces échanges.</li>
+</ul>
+<h3>Données que nous ne détenons pas ou ne contrôlons pas</h3>
+<ul>
+<li><strong>Données du jeu sur votre appareil</strong> (progression, réglages, catégorie d'âge) : elles restent sur votre appareil, nous n'y avons pas accès. Vous les supprimez en désinstallant le jeu ou en effaçant ses données dans les réglages Android.</li>
+<li><strong>Avis Google Play</strong> : ils sont gérés par Google. Vous pouvez modifier ou supprimer votre avis depuis la fiche de l'application sur Google Play ; nous ne pouvons pas le supprimer à votre place.</li>
+<li><strong>Statistiques agrégées Google Play</strong> (installations, stabilité) : elles ne nous permettent pas de vous identifier.</li>
+</ul>
+<h3>Données éventuellement conservées</h3>
+<p>Nous supprimons les données concernées par votre demande, sauf si la loi nous oblige à les conserver ou si elles sont nécessaires à la constatation, à l'exercice ou à la défense d'un droit en justice (RGPD, art. 17.3). Dans ce cas, nous ne conservons que ce qui est nécessaire, pour la seule durée de l'obligation ou du litige, et nous vous l'indiquons dans notre réponse. En l'absence de telle obligation ou de litige, nous ne conservons rien de plus que ce qui est décrit en section 12.</p>
+<h3>Délai de traitement</h3>
+<p>Nous répondons dans un délai d'<strong>un mois</strong> à compter de la réception de votre demande (RGPD, art. 12.3). Ce délai peut être prolongé de deux mois si la demande est complexe ou si nous en recevons un grand nombre ; nous vous en informerions alors dans le premier mois, en indiquant les raisons. Le droit applicable à votre pays de résidence (Royaume-Uni, Suisse) peut prévoir un délai différent, que nous respectons.</p>
+<h3>Données publicitaires détenues par Google AdMob</h3>
+<p>Les publicités sont affichées uniquement aux personnes de 18 ans et plus. Les données publicitaires traitées par le SDK Google Mobile Ads sont envoyées à <strong>Google</strong> et conservées selon les règles de Google : <strong>Rovikon Studio n'y a pas accès et ne peut ni les consulter, ni les supprimer, ni garantir leur suppression.</strong> Pour agir sur ces données :</p>
+<ul>
+<li>retirez ou modifiez votre consentement dans <em>Paramètres → Options de confidentialité</em> du jeu, lorsque ce bouton est affiché (section 5) ;</li>
+<li>réinitialisez ou supprimez votre identifiant publicitaire dans les réglages Android (section 5) ;</li>
+<li>gérez ou supprimez vos données d'activité et la personnalisation des annonces sur <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a> et <a href="https://myactivity.google.com" rel="noopener">myactivity.google.com</a> ;</li>
+<li>exercez vos droits auprès de Google via ses <a href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité</a>.</li>
+</ul>
+<p>Si vous nous écrivez à ce sujet, nous vous orienterons vers les outils de Google adaptés. Vous pouvez aussi introduire une réclamation auprès de l'autorité de protection des données de votre pays (section 7).</p>
+
+<h2>14. Contact</h2>
 <p>Rovikon Studio – <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a></p>
 </section>
 
@@ -220,7 +257,7 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 
 <h2>7. Your rights</h2>
 <p>Depending on where you live (including GDPR and UK and Swiss rules), you may request access, rectification, erasure, restriction, objection and portability of your personal data, withdraw your consent at any time, and lodge a complaint with your local data protection authority (in the UK: the ICO, <a href="https://ico.org.uk" rel="noopener">ico.org.uk</a>; in France: the CNIL, <a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>; in Switzerland: the FDPIC, <a href="https://www.edoeb.admin.ch" rel="noopener">edoeb.admin.ch</a>).</p>
-<p>We hold no other data about you than the files stored on your device, which you control (deleted by uninstalling), the messages you send us, and the reviews and aggregated statistics that Google Play makes available to us (section 12). Advertising data is processed by Google: to exercise your rights regarding it, use your Google account tools and <a href="https://myadcenter.google.com" rel="noopener">My Ad Center</a>, or the forms indicated in Google's privacy policy. You can also write to us at <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a>; we will reply as far as we are able and direct you if the request concerns Google.</p>
+<p>We hold no other data about you than the files stored on your device, which you control (deleted by uninstalling), the messages you send us, and the reviews and aggregated statistics that Google Play makes available to us (section 12). Advertising data is processed by Google: to exercise your rights regarding it, use your Google account tools and <a href="https://myadcenter.google.com" rel="noopener">My Ad Center</a>, or the forms indicated in Google's privacy policy. You can also write to us at <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a>; we will reply as far as we are able and direct you if the request concerns Google. The deletion procedure is detailed in section 13.</p>
 
 <h2>8. Children, teenagers and age</h2>
 <p>Neon Breaker is not directed at children under 13. The game is intended for people aged <strong>13 and over</strong>. At first launch it asks for your age (free entry, no pre-filled value) so that ads are shown only to adults:</p>
@@ -246,7 +283,40 @@ document.addEventListener('DOMContentLoaded',function(){var a=document.querySele
 <p>If you write to us at <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a>, we receive your e-mail address and the content of your message (and any information you choose to attach). We use them only to answer your request and, where applicable, follow it up. These exchanges go through our mailbox (Gmail, Google). Retention period: <strong>12 months after your request is closed</strong>, unless a legal obligation or a dispute requires a longer retention. You can ask us to delete your messages by writing to us. <strong>Legal basis:</strong> our legitimate interest in answering people who write to us (GDPR Art. 6(1)(f)); where your message exercises one of your rights over your data, our legal obligation to respond (Art. 6(1)(c)).</p>
 <p>Through the Google Play Console, we may also see aggregated installation and stability statistics for the game (for example crashes) provided by Google Play, as well as reviews you post on the app's listing; this information comes from Google Play and is governed by its own rules. We use it to improve the game and, where applicable, to reply to reviews (our legitimate interest, GDPR Art. 6(1)(f)).</p>
 
-<h2>13. Contact</h2>
+<h2 id="data-deletion-en">13. Data deletion request</h2>
+<p>This section applies to the game <strong>Neon Breaker</strong>, published by <strong>Rovikon Studio</strong> (Denis Carpentier, data controller). Neon Breaker has no user accounts and no server of its own: we therefore hold no account to delete.</p>
+<h3>How to make a request</h3>
+<p>Write to <a href="mailto:rovikon.studio@gmail.com?subject=Neon%20Breaker%20-%20Data%20deletion%20request">rovikon.studio@gmail.com</a> with the subject "Neon Breaker – Data deletion request". Please state:</p>
+<ul>
+<li>the e-mail address you are writing from (we will reply to that address);</li>
+<li>the data you would like deleted (for example "my e-mails exchanged with Rovikon Studio").</li>
+</ul>
+<p>We do not ask for an ID document, a date of birth or any other additional personal data. If we have reasonable doubts about the identity of the person making the request, we may ask only for the minimum information needed to confirm it (for example, replying from the same e-mail address).</p>
+<h3>Data we can delete</h3>
+<ul>
+<li>The messages you sent us, our replies, and any information you attached (see section 12), together with your e-mail address as we hold it in those exchanges.</li>
+</ul>
+<h3>Data we do not hold or do not control</h3>
+<ul>
+<li><strong>Game data on your device</strong> (progress, settings, age category): it stays on your device and we have no access to it. You delete it by uninstalling the game or clearing its data in Android settings.</li>
+<li><strong>Google Play reviews</strong>: they are managed by Google. You can edit or delete your review from the app's listing on Google Play; we cannot delete it for you.</li>
+<li><strong>Aggregated Google Play statistics</strong> (installs, stability): they do not allow us to identify you.</li>
+</ul>
+<h3>Data we may keep</h3>
+<p>We delete the data covered by your request, unless the law requires us to keep it or it is necessary for the establishment, exercise or defence of legal claims (GDPR Art. 17(3)). In that case, we keep only what is necessary, for the duration of the obligation or dispute only, and we tell you so in our reply. Where there is no such obligation or dispute, we keep nothing beyond what section 12 describes.</p>
+<h3>Response time</h3>
+<p>We reply within <strong>one month</strong> of receiving your request (GDPR Art. 12(3)). This period may be extended by two further months where the request is complex or we receive many requests; we would then tell you within the first month, with the reasons. The law applicable in your country of residence (United Kingdom, Switzerland) may provide a different period, which we comply with.</p>
+<h3>Advertising data held by Google AdMob</h3>
+<p>Ads are shown only to people aged 18 and over. The advertising data processed by the Google Mobile Ads SDK is sent to <strong>Google</strong> and kept under Google's rules: <strong>Rovikon Studio has no access to it and can neither view nor delete it, nor guarantee its deletion.</strong> To act on this data:</p>
+<ul>
+<li>withdraw or change your consent in the game's <em>Settings → Privacy options</em>, where this button is shown (section 5);</li>
+<li>reset or delete your advertising ID in Android settings (section 5);</li>
+<li>manage or delete your activity data and ad personalisation at <a href="https://myadcenter.google.com" rel="noopener">myadcenter.google.com</a> and <a href="https://myactivity.google.com" rel="noopener">myactivity.google.com</a>;</li>
+<li>exercise your rights with Google through its <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>.</li>
+</ul>
+<p>If you write to us about this, we will point you to the appropriate Google tools. You may also lodge a complaint with the data protection authority of your country (section 7).</p>
+
+<h2>14. Contact</h2>
 <p>Rovikon Studio – <a href="mailto:rovikon.studio@gmail.com">rovikon.studio@gmail.com</a></p>
 </section>
 
